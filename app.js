@@ -1,32 +1,10 @@
-(() => {
+window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
   const sampleDate = '2025-06-05';
   const dateKey = 'stellar-orbit-start-date';
   const dateFormat = new Intl.DateTimeFormat('en', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
   });
   const numberFormat = new Intl.NumberFormat('zh-CN');
-  const sampleTitles = [
-    '一起等海上的日落', '你把手伸了过来', '有雨的长街', '风经过的地方',
-    '靠窗的两杯咖啡', '给你的那枝玫瑰', '暮色里靠近一点', '在车窗边看晚霞',
-    '秋天散步的路', '看月亮落进水里', '烛光慢下来的晚上', '沙滩上留下的脚印',
-    '快要消失的粉色天空', '电车经过时', '把星星拿在手里', '同撑一把伞',
-    '海浪追上了脚印', '留着那两张票', '一起看城市亮起来', '自行车上的一束花', '等到湖上天亮',
-    '把唱片翻到另一面', '雨落在蓝伞上', '摩天轮亮起的时候', '分你一半可颂', '樱花开满了街',
-    '你手里的一串星光', '粉色云朵旁的月亮', '我们的鞋并排放着', '落在信纸旁的花瓣', '山间列车的靠窗座',
-    '客厅里跳一支舞', '和你去看花灯', '转角那间小店', '在桥上多站一会儿', '花开的时候牵手',
-    '月亮升起来的时候', '桥上看过的夜色', '一起坐过的秋千', '野餐垫上的两只杯子', '花园里的灯', '海边的两行脚印',
-    '去山上等星星', '光穿过秋天的叶子', '一起吹灭的蜡烛', '窗边的粉玫瑰', '系好丝带的信', '湖边坐到天黑',
-    '海岸变成紫色', '伸手碰一碰浪花', '出租车窗外的灯', '霓虹下的两把伞', '桃花被阳光照亮', '隔着桌子牵手',
-    '花园里亮起小灯', '小屋的窗外下雪了', '一起走上山坡', '火车上看粉色晚霞', '水面倒映的烟花', '并肩看过的星空',
-  ];
-  const samples = sampleTitles.map((title, index) => ({
-    id: `sample-${index + 1}`,
-    src: `assets/photo-${String(index + 1).padStart(2, '0')}.jpg`,
-    title,
-    date: new Date(Date.UTC(2025, 5 + Math.floor(index / 4), 5 + index % 4 * 5)).toISOString().slice(0, 10),
-    description: index === 0 ? '回去的路上，你说下次还来。' : '',
-  }));
-
   const modes = {
     galaxy: ['01', 'THE GALAXY', '把一起走过的日子，放进一条星河。'],
     heart: ['02', 'THE HEART', '从无数个瞬间里，拼出一颗心。'],
@@ -80,7 +58,7 @@
     },
   });
   const collections = window.createStarCollections({
-    samples,
+    samples: albumPhotos,
     onPhotos(photos) {
       scene.setPhotos(photos);
       document.getElementById('photo-count').textContent = `${photos.length} 个瞬间`;
@@ -255,4 +233,4 @@
   if (!reducedMotion.matches) startOpening();
 
   collections.init();
-})();
+};

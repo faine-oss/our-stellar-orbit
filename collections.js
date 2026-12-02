@@ -320,8 +320,7 @@
         image.alt = '';
         image.loading = 'lazy';
         tile.append(image, node('span', 'album-caption', item.title));
-        if (item.sample) tile.append(node('span', 'album-date', '示例照片'));
-        else if (item.date) tile.append(node('span', 'album-date', item.date));
+        if (item.date) tile.append(node('span', 'album-date', item.date));
         grid.append(tile);
       }
       body.append(grid);
@@ -377,7 +376,6 @@
       frame.setAttribute('aria-label', '全屏查看');
       frame.append(photoImage(photo, 'album-image'), node('span', 'photo-expand-label', '全屏查看'));
       detail.append(frame, node('h3', '', photo.title));
-      if (photo.sample) detail.append(node('p', 'album-date', '示例照片'));
       if (photo.date) detail.append(node('p', 'album-date', photo.date));
       if (photo.description) detail.append(node('p', 'entry-copy', photo.description));
       body.append(detail);

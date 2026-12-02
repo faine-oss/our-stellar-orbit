@@ -1,0 +1,76 @@
+.album-lock {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 28px 20px;
+}
+
+.album-lock-card {
+  width: min(100%, 380px);
+  padding: clamp(26px, 7vw, 44px);
+  border: 1px solid #ebc8e340;
+  border-radius: 26px;
+  background: linear-gradient(150deg, #211b37f0, #101120f5);
+  box-shadow: 0 26px 65px #0607158c;
+}
+
+.album-lock-orbit {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border: 1px solid #f0a8cd66;
+  border-radius: 50%;
+  transform: rotate(-19deg);
+  box-shadow: 0 0 30px #eb7ebf29, inset 0 0 20px #eb7ebf26;
+}
+
+.album-lock-orbit span {
+  color: #ffc1d8;
+  font-size: 32px;
+  text-shadow: 0 0 16px #ec7bb7;
+  transform: rotate(19deg);
+}
+
+.album-lock h1 {
+  margin-bottom: 24px;
+  color: #fff1f5;
+  font: 600 clamp(30px, 7vw, 42px)/1.2 var(--serif);
+  text-align: center;
+}
+
+.album-lock form {
+  display: grid;
+  gap: 10px;
+}
+
+.album-lock input,
+.album-lock button {
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.album-lock input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #f2c8e04f;
+  background: #111022;
+  color: var(--ink);
+}
+
+.album-lock button {
+  border: 1px solid #e9a3c97a;
+  background: #61405f;
+  color: #fff1f5;
+}
+
+.album-lock button:not(:disabled):hover {
+  background: #78486d;
+}
+
+#album-lock-status {
+  min-height: 1.5em;
+  color: #f1c4d7;
+}
