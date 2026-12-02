@@ -178,8 +178,7 @@ h1, h2, h3, p, figure { margin: 0; }
 #stage:active { cursor: grabbing; }
 #stage:focus-visible { outline-offset: -4px; }
 .opening {
-  --opening-duration: 10s;
-  --title-offset: 7.38s;
+  --title-offset: 9.97s;
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -201,7 +200,7 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .stage-shell:has(.opening.is-playing) { overflow: clip; }
 .stage-shell:has(.opening.is-playing) #stage {
-  animation: journey-galaxy-arrival 10s linear paused both;
+  animation: journey-galaxy-arrival var(--opening-duration) linear paused both;
   transform-origin: 50% 52%;
 }
 .opening.is-playing,
@@ -240,7 +239,31 @@ h1, h2, h3, p, figure { margin: 0; }
   animation: opening-journey-caption 3.65s .4s ease both;
 }
 .journey-caption span { display: block; margin-top: 8px; font: 400 clamp(10px, 1vw, 12px)/1.8 var(--sans); letter-spacing: .23em; color: #ffeadc; }
-.journey-progress { position: absolute; width: min(160px, 30%); height: 1px; bottom: 21px; left: 50%; transform: translateX(-50%); background: #dfb5d323; }
+.opening-memories {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.opening-memories img {
+  --memory-tilt: -3deg;
+  --memory-drift: -10%;
+  grid-area: 1 / 1;
+  display: block;
+  max-width: min(82%, 600px);
+  max-height: min(68%, 420px);
+  border: 1px solid #ffdeefb3;
+  border-radius: clamp(8px, 1.2vw, 16px);
+  box-shadow: 0 12px 60px #030411b8, 0 0 26px #dba3dc62;
+  animation: opening-memory var(--memory-span) var(--memory-start) both;
+}
+.opening-memories img:nth-child(even) {
+  --memory-tilt: 3deg;
+  --memory-drift: 10%;
+}
+.journey-progress { position: absolute; z-index: 2; width: min(160px, 30%); height: 1px; bottom: 21px; left: 50%; transform: translateX(-50%); background: #dfb5d323; }
 .journey-progress span { display: block; width: 100%; height: 100%; background: #f0c7d7ad; transform-origin: left; animation: journey-progress var(--opening-duration) linear both; }
 #replay-opening { display: inline-flex; gap: 6px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 18px; background: transparent; color: #c7b5cf; font-size: 11px; padding: 5px 10px; min-height: 32px; white-space: nowrap; }
 #replay-opening .icon { width: 13px; height: 13px; }
@@ -248,6 +271,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .stage-shell:has(.opening.is-playing) :is(.scene-index, .stage-help, .reset-view, #galaxy-controls) { visibility: hidden; }
 .opening-frame {
   position: relative;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: min(calc(100% - 24px), 760px);
@@ -393,17 +417,23 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 @keyframes stellar-opening {
   0% { opacity: 0; }
-  4%, 94% { opacity: 1; }
+  3.3%, 96% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes journey-world {
-  0%, 77% { opacity: 1; }
-  98%, 100% { opacity: 0; }
+  0%, 61% { opacity: 1; }
+  83%, 100% { opacity: 0; }
 }
 @keyframes journey-galaxy-arrival {
-  0%, 73% { opacity: 0; transform: scale(1.43); animation-timing-function: ease-out; }
-  83% { opacity: 1; }
+  0%, 63% { opacity: 0; transform: scale(1.43); animation-timing-function: ease-out; }
+  86% { opacity: 1; }
   98%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes opening-memory {
+  0% { opacity: 0; transform: translate3d(var(--memory-drift), 6%, 0) scale(.87) rotate(var(--memory-tilt)); }
+  23% { opacity: 1; transform: translate3d(0, 0, 0) scale(.98); }
+  76% { opacity: 1; transform: translate3d(0, -1%, 0) scale(1.01); }
+  100% { opacity: 0; transform: translate3d(0, -5%, 0) scale(.88); }
 }
 @keyframes journey-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes opening-journey-caption {

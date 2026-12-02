@@ -8,7 +8,7 @@ const headerLength = saltLength + ivLength;
 let encryptedAlbum;
 
 async function fetchAlbum() {
-  const response = await fetch(new URL('assets/album-v2.bin', import.meta.url));
+  const response = await fetch(new URL('assets/album-v3.bin', import.meta.url));
   if (!response.ok) throw new Error('Album request failed');
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes.length <= headerLength + 16) throw new Error('Invalid encrypted album');

@@ -48,6 +48,7 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
   const zoomOut = document.getElementById('zoom-out');
   const zoomValue = document.getElementById('zoom-value');
   const stageHelp = document.getElementById('stage-help-text');
+  let currentPhotos = [];
   const scene = window.createStarScene({
     canvas: stage,
     onPhoto: (id) => collections.showPhoto(id),
@@ -60,6 +61,7 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
   const collections = window.createStarCollections({
     samples: albumPhotos,
     onPhotos(photos) {
+      currentPhotos = photos;
       scene.setPhotos(photos);
       document.getElementById('photo-count').textContent = `${photos.length} 个瞬间`;
     },
@@ -129,8 +131,12 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const opening = document.getElementById('opening');
+  const openingMemories = document.getElementById('opening-memories');
   const replayOpening = document.getElementById('replay-opening');
   const skipOpening = document.getElementById('skip-opening');
+  const openingDuration = 12000;
+  const openingPhotoIds = ['album-03', 'album-16', 'album-02'];
+  stage.parentElement.style.setProperty('--opening-duration', `${openingDuration}ms`);
   let journey;
   let openingFrame = 0;
   let openingTime = 0;
@@ -138,6 +144,23 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
   let openingRequest = 0;
   let preparingOpening = false;
   let openingAnimations = [];
+
+  function setOpeningMemories() {
+    const photos = openingPhotoIds
+      .map(id => currentPhotos.find(photo => photo.id === id))
+      .filter(Boolean);
+    const frames = photos.map((photo, index) => {
+      const frame = new Image();
+      frame.alt = '';
+      frame.decoding = 'async';
+      frame.src = photo.src;
+      frame.style.setProperty('--memory-start', `${7380 + index * 970}ms`);
+      frame.style.setProperty('--memory-span', index === photos.length - 1 ? '1360ms' : '1190ms');
+      frame.addEventListener('error', () => { frame.hidden = true; }, { once: true });
+      return frame;
+    });
+    openingMemories.replaceChildren(...frames);
+  }
 
   function finishOpening() {
     if (opening.hidden && !preparingOpening) return;
@@ -148,6 +171,7 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
     const restoreFocus = opening.contains(document.activeElement);
     opening.hidden = true;
     opening.classList.remove('is-playing');
+    openingMemories.replaceChildren();
     openingAnimations = [];
     replayOpening.disabled = false;
     scene.setPaused(Boolean(document.querySelector('dialog[open]')));
@@ -158,10 +182,10 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
     if (opening.hidden || document.hidden) return;
     if (previousFrame) openingTime += now - previousFrame;
     previousFrame = now;
-    const seconds = Math.min(openingTime / 1000, 10);
-    journey.render(seconds);
-    openingAnimations.forEach((animation) => { animation.currentTime = openingTime; });
-    if (seconds >= 10) finishOpening();
+    const elapsed = Math.min(openingTime, openingDuration);
+    journey.render(elapsed / 1000);
+    openingAnimations.forEach((animation) => { animation.currentTime = elapsed; });
+    if (elapsed >= openingDuration) finishOpening();
     else openingFrame = requestAnimationFrame(drawOpening);
   }
 
@@ -172,14 +196,18 @@ window.startStellarOrbit = function startStellarOrbit(albumPhotos) {
     replayOpening.disabled = true;
     try {
       journey ??= window.createLoveJourney({ canvas: document.getElementById('journey-canvas') });
-      // The galaxy remains usable while the illustration loads.
+      // Wait for saved photo deletions as well as the illustration.
       let timeout;
-      await Promise.race([journey.ready, new Promise((resolve) => { timeout = setTimeout(resolve, 4200); })]);
+      await Promise.race([
+        Promise.all([journey.ready, collections.init()]),
+        new Promise((resolve) => { timeout = setTimeout(resolve, 4200); }),
+      ]);
       clearTimeout(timeout);
       if (request !== openingRequest || reducedMotion.matches) return;
       preparingOpening = false;
       openingTime = 0;
       previousFrame = 0;
+      setOpeningMemories();
       opening.hidden = false;
       opening.classList.add('is-playing');
       journey.resize();
