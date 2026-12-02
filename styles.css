@@ -591,6 +591,140 @@ dialog::backdrop { background: #070713c7; backdrop-filter: blur(7px); }
 .modal-close:hover { background: #eee1ff1a; }
 .modal-body { display: grid; gap: 15px; padding: 18px 26px 24px; }
 .modal-intro, .empty-state { color: var(--muted); font-size: 13px; }
+.birthday-envelope {
+  padding: clamp(20px, 5vw, 32px) clamp(12px, 3vw, 24px);
+  border: 1px solid #f1bccb35;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 16% 24%, #ffd5cdaf 0 1px, transparent 2px),
+    radial-gradient(circle at 73% 33%, #e7a8d58c 0 1px, transparent 2px),
+    radial-gradient(ellipse at 48% 16%, #654157a6, #231931 75%);
+}
+.birthday-envelope summary {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: #ffe1cb;
+}
+.birthday-envelope summary::-webkit-details-marker { display: none; }
+.birthday-envelope summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+.birthday-envelope .packet {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 1.72;
+  margin: 4px auto;
+  filter: drop-shadow(0 12px 18px #11091692);
+  transition: width .35s ease, transform .25s ease;
+}
+.birthday-envelope:not([open]) summary:hover .packet { transform: translateY(-3px); }
+.birthday-envelope .packet > :where(span:not(.seal, .address)) {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.birthday-envelope .back { background: #b66882; border: 1px solid #ffd6d8aa; }
+.birthday-envelope .packet .insert {
+  inset: 5% 9% 12%;
+  border: 1px solid #ffeed5;
+  background: linear-gradient(125deg, #fff6e7, #ffdfd5);
+  transition: transform .5s .12s ease;
+}
+.birthday-envelope .fold-left {
+  clip-path: polygon(0 0, 60% 62%, 0 100%);
+  background: linear-gradient(110deg, #ffc1cb, #cb829a);
+}
+.birthday-envelope .fold-right {
+  clip-path: polygon(100% 0, 42% 61%, 100% 100%);
+  background: linear-gradient(250deg, #e9a7b8, #bc6d8b);
+}
+.birthday-envelope .fold-bottom {
+  clip-path: polygon(0 100%, 50% 38%, 100% 100%);
+  background: linear-gradient(25deg, #d489a0, #ffcdce 78%);
+}
+.birthday-envelope .packet .flap {
+  inset: 0 0 36%;
+  clip-path: polygon(0 0, 100% 0, 54% 96%, 50% 100%, 46% 96%);
+  background: linear-gradient(155deg, #ffdbcf 5%, #f8b9c8 57%, #d888a4);
+  transform-origin: center top;
+  transition: transform .48s cubic-bezier(.25,.65,.24,1);
+}
+.birthday-envelope .seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 11vw, 52px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border: 1px solid #e78d99;
+  border-radius: 46% 52% 46% 50%;
+  background: radial-gradient(circle at 32% 25%, #cf6a80, #9b3f60 61%, #6d2846);
+  color: #ffdec8;
+  box-shadow: inset 0 0 0 4px #6f284c46, inset 0 0 0 5px #f3aaab5a, 0 4px 8px #6e324c99;
+  font: 22px/1 Georgia, serif;
+  transition: opacity .2s ease;
+}
+.birthday-envelope .address {
+  position: absolute;
+  right: 9%;
+  bottom: 10%;
+  color: #642b48;
+  font: 650 clamp(15px, 4vw, 21px)/1.25 var(--serif);
+  letter-spacing: .12em;
+}
+.birthday-envelope :is(.open-label, .close-label) {
+  padding: 1px 4px 4px;
+  border-bottom: 1px solid #ffd3bf6e;
+  letter-spacing: .1em;
+}
+.birthday-envelope .close-label, .birthday-envelope[open] .open-label { display: none; }
+.birthday-envelope[open] summary { padding-top: 12px; }
+.birthday-envelope[open] .close-label { display: inline; }
+.birthday-envelope[open] .packet { width: min(68%, 226px); }
+.birthday-envelope[open] .flap { z-index: -1; transform: rotateX(116deg); }
+.birthday-envelope[open] .insert { transform: translateY(-23%); }
+.birthday-envelope[open] .seal { opacity: 0; }
+.birthday-envelope .letter {
+  position: relative;
+  margin: 18px auto 0;
+  padding: clamp(20px, 5vw, 46px);
+  border: 1px solid #f5ddc6;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 100% 0%, #f5d2d775, transparent 43%), #fff7ec;
+  color: #482e3d;
+  box-shadow: 0 9px 28px #11091678;
+  font: 16px/1.9 var(--sans);
+  overflow-wrap: anywhere;
+}
+.birthday-envelope .letter h1 {
+  margin-bottom: 18px;
+  color: #87364e;
+  font: 700 clamp(21px, 5vw, 30px)/1.45 var(--serif);
+}
+.birthday-envelope .letter p { margin-bottom: 1.18em; }
+.birthday-envelope .letter .signature {
+  margin: 1.5em 0 0;
+  color: #87364e;
+  font: 700 22px/1.4 var(--serif);
+  text-align: right;
+}
+.birthday-envelope[open] .letter { animation: birthday-unfold .54s .1s both ease-out; }
+@keyframes birthday-unfold {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .birthday-envelope, .birthday-envelope * { animation: none !important; transition: none !important; }
+}
 .modal-tabs, .modal-toolbar, .modal-actions, .photo-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .modal-tabs { padding: 12px 26px 0; }
 .modal-tabs button, .ui-button { border: 1px solid #d4bce34f; border-radius: 7px; background: #d7bdf212; color: var(--ink); padding: 8px 12px; min-height: 42px; font-size: 13px; }

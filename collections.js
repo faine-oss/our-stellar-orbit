@@ -88,6 +88,7 @@
     const viewerStage = document.getElementById('photo-viewer-stage');
     const viewerTitle = document.getElementById('photo-viewer-title');
     const viewerImage = document.getElementById('photo-viewer-image');
+    const birthdayLetter = document.getElementById('birthday-letter-template');
     const uploaded = new Map();
     const entries = new Map();
     const samplePhotos = new Map(samples.map(photo => [photo.id, { ...photo, sample: true }]));
@@ -491,12 +492,15 @@
       if (screen === 'detail' && entry) return renderEntry(body, section, entry);
 
       body.append(node('p', 'modal-intro', sections[section].description));
+      const showBirthdayLetter = section === 'letters' && birthdayLetter;
+      if (showBirthdayLetter) body.append(birthdayLetter.content.cloneNode(true));
       const create = section === 'memories' ? '写一段回忆' : '写一封信';
       body.append(actions(button(create, () => navigate(section, 'new', undefined, 'form'), 'ui-button primary')));
       const items = [...entries.values()].filter(item => item.section === section).sort((first, second) => {
         return section === 'memories' ? second.date.localeCompare(first.date) || second.createdAt - first.createdAt : second.createdAt - first.createdAt;
       });
       if (!items.length) {
+        if (showBirthdayLetter) return;
         const empty = node('div', 'empty-state');
         empty.append(node('h3', '', section === 'memories' ? '第一段回忆，从这里开始' : '给未来的你留一封信'), node('p', '', section === 'memories' ? '第一次见面时，你记住了哪个小细节？' : '想写的那句话，就从今天开始吧。'));
         body.append(empty);
