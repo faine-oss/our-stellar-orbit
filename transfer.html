@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迁移信件和相恋日期 · 我们的星轨</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="transfer.css">
+  <script src="transfer.js" defer></script>
+</head>
+<body data-transfer="import">
+  <main class="transfer-card">
+    <a href="./">返回我们的星轨</a>
+    <h1>迁移信件和相恋日期</h1>
+    <section id="transfer-export" hidden>
+      <p>请在原来写信的浏览器中打开此页。备份文件会保存到你的设备。</p>
+      <button type="button" class="ui-button primary" id="download-backup">导出信件和日期</button>
+      <p><a href="https://faine-oss.github.io/our-stellar-orbit/transfer.html">去 GitHub 版导入</a></p>
+    </section>
+    <form id="transfer-import" hidden>
+      <label for="backup-file">选择原网站导出的备份文件</label>
+      <input type="file" id="backup-file" accept=".json,application/json" required>
+      <p id="backup-summary" hidden></p>
+      <label id="replace-date-label" hidden><input type="checkbox" id="replace-date"> 使用备份里的相恋日期</label>
+      <button type="submit" class="ui-button primary" id="import-backup" disabled>导入信件和日期</button>
+    </form>
+    <p id="transfer-status" role="status"></p>
+    <noscript>请开启 JavaScript 后迁移。</noscript>
+  </main>
+</body>
+</html>

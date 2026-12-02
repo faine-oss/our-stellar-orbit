@@ -1,0 +1,17 @@
+.transfer-card {
+  width: min(100% - 32px, 620px);
+  margin: 8vh auto;
+  padding: clamp(22px, 6vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  font-size: 16px;
+}
+
+.transfer-card a { color: var(--rose); }
+.transfer-card h1 { font-size: clamp(26px, 6vw, 36px); margin: 12px 0 20px; }
+.transfer-card :is(section, form) { display: grid; gap: 14px; justify-items: start; }
+.transfer-card input[type='file'] { width: 100%; }
+.transfer-card button { min-height: 44px; }
+.transfer-card #backup-summary { white-space: pre-line; }
+.transfer-card #transfer-status:not(:empty) { margin-top: 16px; color: var(--gold); }
